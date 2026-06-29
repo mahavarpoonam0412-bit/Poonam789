@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PhishGuard — Phishing URL Analyzer</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+
+  <header class="navbar">
+    <div class="brand">
+      <span class="brand-icon">🛡️</span>
+      <span class="brand-name">PhishGuard</span>
+    </div>
+    <p class="tagline">Know why a link is dangerous — not just that it is.</p>
+  </header>
+
+  <main class="container">
+
+    <!-- HOME / INPUT SECTION -->
+    <section class="card scan-card">
+      <h1>Analyze a URL</h1>
+      <p class="sub">Paste any link below to get a full phishing risk breakdown.</p>
+
+      <div class="input-row">
+        <input id="urlInput" type="text" placeholder="e.g. https://paypa1-login-security.com" />
+        <button id="analyzeBtn">Analyze</button>
+      </div>
+
+      <div class="examples">
+        <span>Try:</span>
+        <button class="chip" data-url="https://paypa1-login-security.com">paypa1-login-security.com</button>
+        <button class="chip" data-url="http://192.168.0.1/verify-account">192.168.0.1/verify-account</button>
+        <button class="chip" data-url="https://www.google.com">google.com</button>
+      </div>
+    </section>
+
+    <!-- REPORT SECTION -->
+    <section id="report" class="card report-card hidden">
+      <h2>Detailed Report</h2>
+      <p class="analyzed-url" id="analyzedUrl"></p>
+
+      <div class="report-grid">
+        <!-- Risk meter -->
+        <div class="meter-block">
+          <div class="meter-label">Risk Score</div>
+          <div class="score-circle" id="scoreCircle">
+            <span id="scoreText">0%</span>
+          </div>
+          <div class="meter-bar-bg">
+            <div class="meter-bar-fill" id="meterFill"></div>
+          </div>
+          <div class="risk-level" id="riskLevel">—</div>
+        </div>
+
+        <!-- Reasons -->
+        <div class="reasons-block">
+          <div class="meter-label">Reasons</div>
+          <ul class="reasons-list" id="reasonsList"></ul>
+        </div>
+      </div>
+
+      <div class="recommendation" id="recommendation"></div>
+    </section>
+
+    <!-- EDUCATIONAL SECTION -->
+    <section class="card edu-card">
+      <h2>📚 Learn: Why These Checks Matter</h2>
+      <div class="accordion" id="accordion"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    Built for internship demo — PhishGuard runs 100% in your browser. No data leaves your device.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
